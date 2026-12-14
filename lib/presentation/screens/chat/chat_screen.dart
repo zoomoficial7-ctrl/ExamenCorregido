@@ -46,7 +46,7 @@ class _ChatView extends StatefulWidget {
 class _ChatViewState extends State<_ChatView> {
   @override
   Widget build(BuildContext context) {
-     final textController = TextEditingController();
+    final textController = TextEditingController();
     final focusNode = FocusNode();
 
     final outlineInputBorder = UnderlineInputBorder(
@@ -75,9 +75,9 @@ class _ChatViewState extends State<_ChatView> {
         child: Column(
           children: [
             Expanded(
-                child: ListView.builder(
+                child: mensajes.isEmpty? Center(child: Text('No hay mensajes'),) : ListView.builder(
                     itemCount: mensajes.length,
-                    itemBuilder: (context, index) {
+                    itemBuilder: (context, index) {  
                       return BurbujaMensaje(mensaje: mensajes[index],estilo: const TextStyle(fontFamily: 'Arial',fontSize: 16,fontWeight: FontWeight.bold),onLongPress: (){
                         mensajes.removeAt(index);
                         setState(() {
